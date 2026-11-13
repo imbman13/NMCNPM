@@ -1,0 +1,334 @@
+
+.admin-users-page {
+	min-height: 100vh;
+	padding: 40px 20px;
+	background: #f7f5fc;
+	color: #35264e;
+}
+
+.admin-users-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 35px;
+	background: #ffffff;
+	border-radius: 18px;
+	box-shadow: 0 5px 25px rgba(65, 40, 100, 0.08);
+	box-sizing: border-box;
+}
+
+	.admin-users-container h1 {
+		margin: 0 0 10px;
+		color: #6335a5;
+		font-size: 27px;
+	}
+
+	.admin-users-container > p {
+		margin-bottom: 30px;
+		color: #81758f;
+	}
+
+	/* Form tao tai khoan */
+	.admin-users-container > form:not(.user-edit-form) {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.admin-users-container label {
+		margin-top: 8px;
+		font-weight: 600;
+		color: #49345f;
+	}
+
+	.admin-users-container input,
+	.admin-users-container select {
+		width: 100%;
+		min-width: 0;
+		padding: 13px 15px;
+		border: 1px solid #ded5eb;
+		border-radius: 9px;
+		background: #fff;
+		color: #35264e;
+		font-size: 15px;
+		outline: none;
+		box-sizing: border-box;
+	}
+
+		.admin-users-container input:focus,
+		.admin-users-container select:focus {
+			border-color: #8655c7;
+			box-shadow: 0 0 0 3px rgba(134, 85, 199, 0.12);
+		}
+
+	/* Nut chung */
+	.admin-users-container button {
+		padding: 12px 18px;
+		border: none;
+		border-radius: 9px;
+		background: #7543b6;
+		color: white;
+		font-size: 14px;
+		font-weight: 600;
+		cursor: pointer;
+		transition: 0.2s;
+		white-space: nowrap;
+	}
+
+		.admin-users-container button:hover {
+			background: #60339c;
+		}
+
+		.admin-users-container button:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+		}
+
+/* Thong bao */
+.admin-users-success,
+.admin-users-error {
+	padding: 13px;
+	margin-bottom: 20px;
+	border-radius: 9px;
+	font-size: 14px;
+}
+
+.admin-users-success {
+	background: #e8f7ed;
+	color: #247342;
+}
+
+.admin-users-error {
+	background: #fdeaea;
+	color: #b52e2e;
+}
+
+/* Form chinh sua */
+.user-edit-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 30px;
+	padding: 25px;
+	background: #faf8ff;
+	border: 1px solid #e5d9f5;
+	border-radius: 14px;
+}
+
+	.user-edit-form h2 {
+		margin: 0 0 10px;
+		color: #6335a5;
+	}
+
+	.user-edit-form button {
+		margin-top: 8px;
+	}
+
+/* Khu vuc quan ly tai khoan */
+.users-management {
+	margin-top: 45px;
+}
+
+	.users-management h2 {
+		margin-bottom: 22px;
+		color: #6335a5;
+		font-size: 23px;
+	}
+
+/* Tim kiem */
+.users-search-form {
+	display: flex;
+	flex-direction: row !important;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+	.users-search-form input {
+		flex: 1;
+	}
+
+	.users-search-form button {
+		margin: 0;
+	}
+
+/* Bo loc */
+.users-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+	.users-filters select {
+		flex: 1;
+		min-width: 170px;
+	}
+
+	.users-filters button {
+		margin: 0;
+	}
+
+/* Bang tai khoan */
+.users-table-container {
+	width: 100%;
+	margin-top: 25px;
+	overflow-x: auto;
+	border: 1px solid #e9e1f2;
+	border-radius: 12px;
+}
+
+.users-table {
+	width: 100%;
+	min-width: 850px;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+	.users-table th,
+	.users-table td {
+		padding: 15px 12px;
+		border-bottom: 1px solid #eee8f5;
+		vertical-align: middle;
+		white-space: nowrap;
+	}
+
+	.users-table th {
+		background: #f3edfc;
+		color: #59358a;
+		font-weight: 700;
+	}
+
+	.users-table td {
+		color: #493c59;
+		font-size: 14px;
+	}
+
+	.users-table tbody tr:hover {
+		background: #faf8ff;
+	}
+
+	.users-table tbody tr:last-child td {
+		border-bottom: none;
+	}
+
+	.users-table td button {
+		margin: 0;
+	}
+
+/* Trang thai tai khoan */
+.user-status-active,
+.user-status-blocked {
+	display: inline-block;
+	padding: 6px 10px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.user-status-active {
+	background: #e5f7ec;
+	color: #247342;
+}
+
+.user-status-blocked {
+	background: #fdeaea;
+	color: #b52e2e;
+}
+
+/* Phan trang */
+.users-pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 18px;
+	margin-top: 25px;
+}
+
+	.users-pagination button {
+		margin: 0;
+	}
+
+	.users-pagination span {
+		color: #49345f;
+		font-weight: 600;
+	}
+
+/* Man hinh nho */
+@media (max-width: 700px) {
+	.admin-users-page {
+		padding: 20px 10px;
+	}
+
+	.admin-users-container {
+		padding: 20px 15px;
+	}
+
+		.admin-users-container h1 {
+			font-size: 23px;
+		}
+
+	.users-search-form {
+		flex-direction: column !important;
+		align-items: stretch;
+	}
+
+		.users-search-form button {
+			width: 100%;
+		}
+
+	.users-filters {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+		.users-filters select,
+		.users-filters button {
+			width: 100%;
+		}
+
+	.users-pagination {
+		gap: 10px;
+	}
+	.user-action-buttons {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+		.user-action-buttons button {
+			margin: 0;
+		}
+
+	.user-block-button {
+		background: #dc3545 !important;
+	}
+
+		.user-block-button:hover {
+			background: #b02a37 !important;
+		}
+
+	.user-unblock-button {
+		background: #198754 !important;
+	}
+
+		.user-unblock-button:hover {
+			background: #146c43 !important;
+		}
+	.user-delete-button {
+		background: #dc3545 !important;
+	}
+
+		.user-delete-button:hover {
+			background: #b02a37 !important;
+		}
+
+	.user-action-buttons {
+		flex-wrap: wrap;
+	}
+
+	.users-table th:last-child,
+	.users-table td:last-child {
+		min-width: 230px;
+	}
+}

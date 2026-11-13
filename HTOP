@@ -1,0 +1,60 @@
+Để mở HCMUE EduExchange và cho người khác truy cập qua Internet, bạn cần mở 4 cửa sổ PowerShell (Terminal) như sau:
+
+## 4 Terminal cần mở
+
+Terminal 1 – MySQL
+
+Chạy nền
+
+Đảm bảo MySQL trong XAMPP/MySQL Workbench hoặc dịch vụ MySQL đã được bật. Nếu MySQL đã tự chạy thì không cần nhập lệnh.
+
+Terminal 2 – Laravel Backend
+
+```
+cd C:\Users\TRAM\backend\backend
+php artisan serve
+```
+
+API chạy tại 127.0.0.1:8000
+
+Terminal 3 – React Frontend
+
+```
+cd C:\Users\TRAM\backend\frontend
+npm run dev -- --host 0.0.0.0
+```
+
+Frontend chạy tại localhost:5173
+
+Terminal 4 – Cloudflare Tunnel Backend
+
+```
+cd "$env:USERPROFILE\Downloads"
+.\cloudflared-windows-amd64.exe tunnel --url http://127.0.0.1:8000
+```
+
+Tạo đường dẫn API công khai.
+
+Terminal 5 – Cloudflare Tunnel Frontend
+
+```
+cd "$env:USERPROFILE\Downloads"
+.\cloudflared-windows-amd64.exe tunnel --url http://localhost:5173
+```
+
+Tạo đường dẫn website công khai.
+
+Đính chính: Bạn cần 5 Terminal nếu tính cả hai Tunnel; MySQL chỉ cần bật dịch vụ, không nhất thiết mở Terminal riêng.
+
+## Khi mở xong
+
+1. Lấy URL Frontend từ Terminal 5 và gửi cho người khác.
+2. Giữ tất cả cửa sổ đang chạy.
+3. Không tắt máy hoặc cho máy ngủ.
+4. Khi URL Tunnel thay đổi, cập nhật lại `axios.js` và CORS.
+
+
+
+Địa chỉ website
+
+&#x20;Là URL `https://....trycloudflare.com` được cấp ở Terminal 5.

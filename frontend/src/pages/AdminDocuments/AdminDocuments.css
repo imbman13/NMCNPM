@@ -1,0 +1,613 @@
+
+/* ==============================
+   TỔNG THỂ
+============================== */
+
+.admin-documents-page {
+    min-height: 100vh;
+    padding: 35px 45px;
+    background: #f7f5fc;
+    color: #35264e;
+    font-family: inherit;
+}
+
+.admin-documents-container {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.admin-back-button {
+    border: none;
+    background: transparent;
+    color: #7250a5;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+    .admin-back-button:hover {
+        color: #4d287d;
+    }
+
+/* ==============================
+   HEADER
+============================== */
+
+.admin-documents-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.admin-eyebrow {
+    color: #8b69b6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-documents-header h1 {
+    margin: 8px 0;
+    color: #382252;
+    font-size: 30px;
+}
+
+.admin-documents-header p {
+    margin: 0;
+    color: #887b98;
+    font-size: 14px;
+}
+
+.admin-pending-count {
+    min-width: 145px;
+    padding: 18px 25px;
+    border: 1px solid #e6d9f7;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(76, 45, 112, 0.05);
+}
+
+    .admin-pending-count span,
+    .admin-pending-count small {
+        display: block;
+        color: #887b98;
+        font-size: 12px;
+    }
+
+    .admin-pending-count strong {
+        display: block;
+        margin: 5px 0;
+        color: #7746ad;
+        font-size: 32px;
+    }
+
+/* ==============================
+   THÔNG BÁO
+============================== */
+
+.admin-alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.admin-alert-success {
+    color: #236b49;
+    background: #e9f8ef;
+    border: 1px solid #c7ebd4;
+}
+
+.admin-alert-error {
+    color: #a83245;
+    background: #fff0f1;
+    border: 1px solid #f4cbd0;
+}
+
+/* ==============================
+   KHU VỰC DANH SÁCH
+============================== */
+
+.admin-documents-section {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #eee7f7;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(65, 39, 91, 0.04);
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.admin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .admin-section-heading h2 {
+        margin: 0 0 7px;
+        color: #40265e;
+        font-size: 20px;
+    }
+
+    .admin-section-heading p {
+        margin: 0;
+        color: #93869f;
+        font-size: 13px;
+    }
+
+.admin-refresh-button {
+    padding: 10px 16px;
+    border: 1px solid #e3d5f4;
+    border-radius: 9px;
+    background: #faf7ff;
+    color: #7044a3;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .admin-refresh-button:hover {
+        background: #f0e7fb;
+    }
+
+    .admin-refresh-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+/* ==============================
+   DANH SÁCH TÀI LIỆU
+============================== */
+
+.admin-document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-document-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #eee8f5;
+    border-radius: 14px;
+    background: #fff;
+    transition: 0.2s ease;
+}
+
+    .admin-document-card:hover {
+        border-color: #d6c0ef;
+        box-shadow: 0 5px 18px rgba(92, 56, 135, 0.07);
+    }
+
+.admin-document-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+}
+
+.admin-document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    border-radius: 13px;
+    background: #f0e8fb;
+    color: #7042a3;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.admin-document-info {
+    min-width: 0;
+}
+
+.admin-document-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.admin-pending-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #fff4df;
+    color: #a46b13;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-document-code {
+    color: #988aa5;
+    font-size: 12px;
+}
+
+.admin-document-info h3 {
+    margin: 0 0 7px;
+    color: #3c2855;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.admin-document-info p {
+    margin: 0 0 10px;
+    color: #887b96;
+    font-size: 13px;
+}
+
+.admin-document-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    color: #8b8098;
+    font-size: 12px;
+}
+
+.admin-document-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+    .admin-document-tags span {
+        padding: 5px 9px;
+        border-radius: 7px;
+        background: #f5f0fb;
+        color: #76569b;
+        font-size: 11px;
+    }
+
+/* ==============================
+   NÚT THAO TÁC
+============================== */
+
+.admin-document-actions {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+    .admin-document-actions button,
+    .admin-modal-actions button {
+        padding: 9px 13px;
+        border: none;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+.admin-detail-button {
+    background: #f0eafa;
+    color: #7045a0;
+}
+
+    .admin-detail-button:hover {
+        background: #e5d8f6;
+    }
+
+.admin-approve-button {
+    background: #e7f6ed;
+    color: #287a4c;
+}
+
+    .admin-approve-button:hover {
+        background: #d1efdd;
+    }
+
+.admin-reject-button {
+    background: #fff0f1;
+    color: #bd4053;
+}
+
+    .admin-reject-button:hover {
+        background: #ffdde1;
+    }
+
+.admin-document-actions button:disabled,
+.admin-modal-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==============================
+   TRẠNG THÁI RỖNG
+============================== */
+
+.admin-empty {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.admin-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e9f7ef;
+    color: #3a9b66;
+    font-size: 30px;
+}
+
+.admin-empty h3 {
+    margin: 0 0 8px;
+    color: #49335e;
+}
+
+.admin-empty p {
+    margin: 0;
+    color: #93869e;
+    font-size: 13px;
+}
+
+/* ==============================
+   LOADING
+============================== */
+
+.admin-loading {
+    padding: 60px 20px;
+    text-align: center;
+    color: #887b98;
+    font-size: 14px;
+}
+
+.admin-spinner {
+    width: 35px;
+    height: 35px;
+    margin: 0 auto 15px;
+    border: 4px solid #eee5f7;
+    border-top-color: #8454b5;
+    border-radius: 50%;
+    animation: admin-spin 0.8s linear infinite;
+}
+
+@keyframes admin-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==============================
+   PHÂN TRANG
+============================== */
+
+.admin-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0eaf5;
+    color: #8b7d98;
+    font-size: 13px;
+}
+
+    .admin-pagination > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .admin-pagination button {
+        padding: 8px 12px;
+        border: 1px solid #e4d9ef;
+        border-radius: 8px;
+        background: #fff;
+        color: #71489d;
+        cursor: pointer;
+    }
+
+        .admin-pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+/* ==============================
+   MODAL CHI TIẾT
+============================== */
+
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 20, 50, 0.55);
+}
+
+.admin-detail-modal {
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.2);
+}
+
+.admin-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 25px;
+    border-bottom: 1px solid #eee8f5;
+}
+
+    .admin-modal-header span {
+        color: #9069b7;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .admin-modal-header h2 {
+        margin: 8px 0 0;
+        color: #41285e;
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+.admin-modal-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #f4eff8;
+    color: #68458c;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.admin-modal-body {
+    padding: 15px 25px;
+}
+
+.admin-detail-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f2edf6;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+    .admin-detail-row strong {
+        color: #59416f;
+    }
+
+    .admin-detail-row span {
+        color: #81748e;
+    }
+
+    .admin-detail-row a {
+        color: #8050ad;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .admin-detail-row a:hover {
+            text-decoration: underline;
+        }
+
+.admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px 25px 25px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+    .admin-documents-page {
+        padding: 25px 20px;
+    }
+
+    .admin-document-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-document-actions {
+        width: 100%;
+        justify-content: flex-start;
+        padding-left: 71px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-documents-page {
+        padding: 20px 12px;
+    }
+
+    .admin-documents-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-pending-count {
+        width: 100%;
+    }
+
+    .admin-documents-section {
+        padding: 17px;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-document-main {
+        gap: 10px;
+    }
+
+    .admin-document-actions {
+        padding-left: 0;
+    }
+
+    .admin-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-detail-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .admin-modal-header,
+    .admin-modal-body {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .admin-delete-button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        background: #fff0f1;
+        color: #d34c60;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .admin-delete-button:hover:not(:disabled) {
+            background: #d34c60;
+            color: white;
+        }
+
+        .admin-delete-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+}

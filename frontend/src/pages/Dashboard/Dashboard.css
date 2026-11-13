@@ -1,0 +1,998 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   1. TONG THE DASHBOARD
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    background: #f7f5fc;
+    color: #35264f;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* =====================================
+   2. SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px;
+    background: #ffffff;
+    border-right: 1px solid #eee8f7;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 7px 30px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8054ce, #59349e);
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.sidebar-logo h2 {
+    margin: 0;
+    color: #50327f;
+    font-size: 17px;
+}
+
+.sidebar-logo p {
+    margin: 4px 0 0;
+    color: #a397b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 9px;
+    margin-bottom: 25px;
+    background: #f8f5fd;
+    border-radius: 12px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e8ddfa;
+    color: #6842ac;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.user-information {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .user-information strong {
+        overflow: hidden;
+        color: #49336d;
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .user-information span {
+        overflow: hidden;
+        color: #a093b5;
+        font-size: 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* Cho phép menu cuộn lên xuống */
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    /* Tạo khoảng trống cho thanh cuộn */
+    padding-right: 5px;
+}
+
+    /* Tùy chỉnh thanh cuộn */
+    .sidebar-menu::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sidebar-menu::-webkit-scrollbar-thumb {
+        background: #d8c8ed;
+        border-radius: 10px;
+    }
+
+        .sidebar-menu::-webkit-scrollbar-thumb:hover {
+            background: #a987d5;
+        }
+
+    .sidebar-menu::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+.menu-item {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #817493;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .menu-item span {
+        width: 20px;
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .menu-item.active {
+        background: #eee7fb;
+        color: #7045b5;
+        font-weight: 700;
+    }
+
+    .menu-item:hover:not(.active) {
+        background: #f8f5fd;
+        color: #7045b5;
+    }
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-logo,
+.sidebar-user,
+.sidebar-bottom {
+    flex-shrink: 0;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+.logout-button {
+    color: #d15c72;
+}
+
+    .logout-button:hover {
+        background: #fff0f2;
+    }
+
+/* =====================================
+   3. NOI DUNG CHINH
+===================================== */
+
+.dashboard-main {
+    width: calc(100% - 245px);
+    min-height: 100vh;
+    margin-left: 245px;
+    padding: 30px 38px;
+}
+
+/* =====================================
+   4. HEADER
+===================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+    .dashboard-header h1 {
+        margin: 0;
+        color: #422c68;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .dashboard-header p {
+        margin: 7px 0 0;
+        color: #9a8eac;
+        font-size: 12px;
+    }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.notification-button {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid #eee7f7;
+    border-radius: 11px;
+    background: white;
+    color: #7045b5;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .notification-button:hover {
+        background: #f2ecfb;
+        border-color: #cdb8ed;
+    }
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #594477;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-avatar.small {
+    width: 37px;
+    height: 37px;
+    font-size: 13px;
+}
+
+/* =====================================
+   5. WELCOME BANNER
+===================================== */
+
+
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 175px;
+    padding: 30px 35px;
+    border-radius: 15px;
+    background: linear-gradient(115deg, #59358f, #9165cf);
+    color: white;
+    box-shadow: 0 8px 22px rgba(103, 66, 164, 0.12);
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+    .welcome-banner h2 {
+        margin: 0 0 12px;
+        font-size: 23px;
+        font-weight: 800;
+        font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    .welcome-banner p {
+        max-width: 500px;
+        margin: 0;
+        color: #eee5ff;
+        font-size: 12px;
+        line-height: 1.8;
+        font-weight: 400;
+        font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+.welcome-button {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: #6944a9;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .welcome-button:hover {
+        background: #f0e8fc;
+        transform: translateY(-2px);
+    }
+
+/* =====================================
+   6. THONG KE
+===================================== */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 27px;
+}
+
+.statistics-card {
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #eee8f7;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(70, 45, 110, 0.03);
+    transition: 0.2s;
+}
+
+    .statistics-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px rgba(70, 45, 110, 0.08);
+    }
+
+.statistics-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+    .statistics-icon.purple {
+        background: #f0e9fc;
+        color: #8055c5;
+    }
+
+    .statistics-icon.blue {
+        background: #e9f1ff;
+        color: #5489cf;
+    }
+
+    .statistics-icon.orange {
+        background: #fff1e5;
+        color: #e29a4e;
+    }
+
+.statistics-card p {
+    margin: 0;
+    color: #968aa9;
+    font-size: 11px;
+}
+
+.statistics-card h2 {
+    margin: 7px 0 0;
+    color: #49336d;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* =====================================
+   7. KHU VUC TAI LIEU
+===================================== */
+
+.document-section {
+    margin-top: 30px;
+    padding: 23px;
+    border: 1px solid #eee8f7;
+    border-radius: 14px;
+    background: white;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+    .section-heading h2 {
+        margin: 0;
+        color: #49336d;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .section-heading p {
+        margin: 6px 0 0;
+        color: #a094b2;
+        font-size: 11px;
+    }
+
+/* =====================================
+   8. TIM KIEM
+===================================== */
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+    .search-form input {
+        flex: 1;
+        min-width: 0;
+        height: 43px;
+        padding: 0 14px;
+        border: 1px solid #e5ddef;
+        border-radius: 9px;
+        outline: none;
+        background: #fff;
+        color: #49336d;
+        font-size: 12px;
+        transition: 0.2s;
+    }
+
+        .search-form input:focus {
+            border-color: #8960c7;
+            box-shadow: 0 0 0 3px rgba(137, 96, 199, 0.1);
+        }
+
+        .search-form input::placeholder {
+            color: #b2a8bf;
+        }
+
+    .search-form button {
+        padding: 0 22px;
+        border: none;
+        border-radius: 9px;
+        background: #7045b5;
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .search-form button:hover {
+            background: #58358f;
+        }
+
+/* =====================================
+   9. BO LOC NANG CAO
+===================================== */
+
+.filter-container {
+    margin-bottom: 24px;
+    padding: 19px;
+    border: 1px solid #eee8f7;
+    border-radius: 11px;
+    background: #faf8fd;
+}
+
+    .filter-container h3 {
+        margin: 0 0 15px;
+        color: #5b4088;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+    .filter-grid input,
+    .filter-grid select {
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+        padding: 0 11px;
+        border: 1px solid #e4ddef;
+        border-radius: 8px;
+        outline: none;
+        background: white;
+        color: #594477;
+        font-size: 11px;
+    }
+
+        .filter-grid input:focus,
+        .filter-grid select:focus {
+            border-color: #8960c7;
+            box-shadow: 0 0 0 3px rgba(137, 96, 199, 0.08);
+        }
+
+        .filter-grid input::placeholder {
+            color: #aa9fba;
+        }
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+    .filter-actions button {
+        padding: 10px 17px;
+        border: none;
+        border-radius: 8px;
+        background: #7045b5;
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+        .filter-actions button:hover {
+            background: #58358f;
+        }
+
+    .filter-actions .reset-filter-button {
+        background: #eee8f7;
+        color: #7045b5;
+    }
+
+        .filter-actions .reset-filter-button:hover {
+            background: #e3d8f3;
+        }
+
+/* =====================================
+   10. DANH SACH TAI LIEU
+===================================== */
+
+.document-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.document-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    border: 1px solid #eee8f7;
+    border-radius: 12px;
+    background: white;
+    transition: 0.2s;
+}
+
+    .document-card:hover {
+        border-color: #cbb7e9;
+        box-shadow: 0 6px 18px rgba(83, 51, 136, 0.08);
+        transform: translateY(-2px);
+    }
+
+.document-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.document-type {
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #f0eafb;
+    color: #7045b5;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.document-date {
+    color: #a499b3;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.document-card h3 {
+    margin: 0 0 9px;
+    color: #49336d;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.document-code {
+    margin: 0 0 8px;
+    color: #8a68bd;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.document-author {
+    margin: 0 0 13px;
+    color: #9387a4;
+    font-size: 11px;
+}
+
+.document-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+    .document-tags span {
+        padding: 5px 8px;
+        border-radius: 6px;
+        background: #f5f2fa;
+        color: #76638f;
+        font-size: 9px;
+    }
+
+.document-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid #f0ebf6;
+}
+
+    .document-card-bottom span {
+        color: #8b7c9e;
+        font-size: 10px;
+    }
+
+    .document-card-bottom button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 7px;
+        background: #eee7fa;
+        color: #7045b5;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .document-card-bottom button:hover {
+            background: #7045b5;
+            color: white;
+        }
+
+/* =====================================
+   11. TRANG THAI TAI LIEU
+===================================== */
+
+.loading-message,
+.empty-message,
+.error-message {
+    padding: 35px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.loading-message {
+    color: #8055b5;
+    background: #faf8fd;
+}
+
+.empty-message {
+    color: #9b90aa;
+    background: #faf8fd;
+}
+
+.error-message {
+    color: #c44c61;
+    background: #fff1f3;
+}
+
+/* =====================================
+   12. PHAN TRANG
+===================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 25px 0 5px;
+}
+
+    .pagination button {
+        padding: 9px 16px;
+        border: none;
+        border-radius: 8px;
+        background: #7045b5;
+        color: white;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+        .pagination button:hover:not(:disabled) {
+            background: #58358f;
+        }
+
+        .pagination button:disabled {
+            background: #d8d0e3;
+            cursor: not-allowed;
+        }
+
+    .pagination span {
+        color: #60477f;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+/* =====================================
+   13. POPUP CHI TIET TAI LIEU
+===================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 23, 55, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.document-modal {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+    .document-modal h2 {
+        margin: 0 35px 22px 0;
+        color: #57358f;
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .document-modal p {
+        margin: 12px 0;
+        color: #746486;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .document-modal strong {
+        color: #49336d;
+    }
+
+    .document-modal a {
+        color: #8055c5;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .document-modal a:hover {
+            text-decoration: underline;
+        }
+
+.modal-close {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f1ebfa;
+    color: #7045b5;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+    .modal-close:hover {
+        background: #e5d9f5;
+    }
+
+/* =====================================
+   14. NUT MUON
+===================================== */
+
+.borrow-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #7045b5;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .borrow-button:hover:not(:disabled) {
+        background: #58358f;
+    }
+
+    .borrow-button:disabled {
+        background: #c9c1d5;
+        cursor: not-allowed;
+    }
+
+/* =====================================
+   15. RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+    .dashboard-main {
+        padding: 25px 22px;
+    }
+
+    .statistics-grid {
+        gap: 12px;
+    }
+
+    .statistics-card {
+        padding: 15px;
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .dashboard-header {
+        align-items: flex-start;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .document-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .sidebar-logo {
+        justify-content: center;
+        padding: 0 0 25px;
+    }
+
+        .sidebar-logo > div:last-child,
+        .sidebar-user .user-information {
+            display: none;
+        }
+
+    .sidebar-user {
+        justify-content: center;
+        padding: 8px 0;
+        background: transparent;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 12px 5px;
+        font-size: 0;
+    }
+
+        .menu-item span {
+            font-size: 19px;
+        }
+
+    .dashboard-main {
+        width: calc(100% - 65px);
+        margin-left: 65px;
+        padding: 20px 12px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+    }
+
+        .dashboard-header h1 {
+            font-size: 20px;
+        }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .welcome-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 23px;
+    }
+
+        .welcome-banner h2 {
+            font-size: 18px;
+        }
+
+    .welcome-button {
+        width: 100%;
+    }
+
+    .document-section {
+        padding: 14px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form button {
+        padding: 0 12px;
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+
+        .pagination button {
+            padding: 9px;
+        }
+}
+
+@media (max-width: 420px) {
+    .header-user span {
+        display: none;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+    }
+
+        .filter-actions button {
+            width: 100%;
+        }
+
+    .document-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .document-card-bottom button {
+            width: 100%;
+        }
+
+    .document-modal {
+        padding: 22px 17px;
+    }
+}

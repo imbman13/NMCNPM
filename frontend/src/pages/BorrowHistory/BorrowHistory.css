@@ -1,0 +1,182 @@
+.borrow-history-page {
+	min-height: 100vh;
+	padding: 35px 45px;
+	background: #f7f5fc;
+	color: #35264e;
+	font-family: inherit;
+}
+
+.history-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 30px;
+}
+
+	.history-header h1 {
+		margin: 0 0 8px;
+		font-size: 28px;
+	}
+
+	.history-header p {
+		margin: 0;
+		color: #81758f;
+	}
+
+	.history-header button,
+	.history-empty button {
+		padding: 11px 18px;
+		border: none;
+		border-radius: 9px;
+		background: #7044b8;
+		color: white;
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+.history-filter {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin-bottom: 25px;
+}
+
+	.history-filter select {
+		min-width: 200px;
+		padding: 10px 12px;
+		border: 1px solid #ded5ec;
+		border-radius: 8px;
+		background: white;
+		color: #35264e;
+	}
+
+.history-table-wrapper {
+	overflow-x: auto;
+	background: white;
+	border-radius: 14px;
+	box-shadow: 0 4px 18px rgba(65, 40, 100, 0.06);
+}
+
+.history-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+	.history-table th,
+	.history-table td {
+		padding: 17px 18px;
+		border-bottom: 1px solid #eee9f5;
+	}
+
+	.history-table th {
+		background: #eee8f8;
+		color: #56368b;
+		font-size: 14px;
+	}
+
+	.history-table td {
+		font-size: 14px;
+	}
+
+.history-status {
+	display: inline-block;
+	padding: 6px 11px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.status-pending {
+	background: #fff3d6;
+	color: #a66b00;
+}
+
+.status-approved,
+.status-borrowed {
+	background: #e7e0fa;
+	color: #633ca3;
+}
+
+.status-rejected {
+	background: #ffe5e5;
+	color: #c03939;
+}
+
+.status-returned {
+	background: #def5e7;
+	color: #21834b;
+}
+
+.status-overdue {
+	background: #ffe1d5;
+	color: #c34b22;
+}
+
+.history-message,
+.history-error,
+.history-empty {
+	padding: 45px 20px;
+	border-radius: 14px;
+	background: white;
+	text-align: center;
+}
+
+.history-error {
+	color: #c03939;
+}
+
+.history-empty h3 {
+	margin-top: 0;
+}
+
+.history-empty p {
+	color: #81758f;
+}
+
+.history-empty button {
+	margin-top: 12px;
+}
+
+.history-pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+	margin-top: 25px;
+}
+
+	.history-pagination button {
+		padding: 9px 16px;
+		border: 1px solid #d8cbe9;
+		border-radius: 8px;
+		background: white;
+		color: #56368b;
+		cursor: pointer;
+	}
+
+		.history-pagination button:disabled {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+
+@media (max-width: 768px) {
+	.borrow-history-page {
+		padding: 22px 15px;
+	}
+
+	.history-header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.history-filter {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+		.history-filter select {
+			width: 100%;
+		}
+}
