@@ -714,7 +714,7 @@ function Dashboard() {
                                     <p>
                                         <strong>Tệp tài liệu:</strong>{' '}
                                         <a
-                                            href={`http://127.0.0.1:8000/storage/${selectedDocument.file_path}`}
+                                            href={`/storage/${selectedDocument.file_path}`}
                                             target="_blank"
                                             rel="noreferrer"
                                         >

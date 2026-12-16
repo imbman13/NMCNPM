@@ -193,7 +193,7 @@ function AdminDocuments() {
     const getFileUrl = (filePath) => {
         if (!filePath) return null;
 
-        return `http://127.0.0.1:8000/storage/${filePath}`;
+        return `/storage/${filePath}`;
     };
 
     return (
