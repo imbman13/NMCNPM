@@ -104,7 +104,7 @@ function AdminBorrowRequests() {
     function getStatusName(status) {
         const statuses = {
             pending: 'Chờ duyệt',
-            approved: 'Đã duyệt',
+            approved: 'Đang mượn',
             rejected: 'Đã từ chối',
             borrowed: 'Đang mượn',
             returned: 'Đã trả',
@@ -158,7 +158,6 @@ function AdminBorrowRequests() {
                 >
                     <option value="">Tất cả trạng thái</option>
                     <option value="pending">Chờ duyệt</option>
-                    <option value="approved">Đã duyệt</option>
                     <option value="rejected">Đã từ chối</option>
                     <option value="borrowed">Đang mượn</option>
                     <option value="returned">Đã trả</option>
@@ -267,7 +266,7 @@ function AdminBorrowRequests() {
                                                 </>
                                             )}
 
-                                            {request.status === 'borrowed' && (
+                                            {['borrowed', 'approved'].includes(request.status) && (
                                                 <button
                                                     className="borrow-return-button"
                                                     disabled={processingId === request.id}
@@ -282,7 +281,7 @@ function AdminBorrowRequests() {
                                             )}
 
                                             {request.status !== 'pending' &&
-                                                request.status !== 'borrowed' && (
+                                                !['borrowed', 'approved'].includes(request.status) && (
                                                     <span className="borrow-no-action">
                                                         Không có thao tác
                                                     </span>

@@ -21,9 +21,13 @@ public function index(Request $request)
         'approver',
     ]);
 
-    // Loc theo trang thai yeu cau muon
+    // Include legacy approved requests in the active-loan filter.
     if ($request->filled('status')) {
-        $query->where('status', $request->status);
+        if ($request->status === 'borrowed') {
+            $query->whereIn('status', ['borrowed', 'approved']);
+        } else {
+            $query->where('status', $request->status);
+        }
     }
 
     $borrowRequests = $query
@@ -74,8 +78,8 @@ public function index(Request $request)
 
             $approvedAt = now();
 
-            // Cap nhat yeu cau muon
-            $borrowRequest->status = 'approved';
+            // Duyệt thành công nghĩa là khoản mượn đang có hiệu lực.
+            $borrowRequest->status = 'borrowed';
             $borrowRequest->approved_by = $request->user()->id;
             $borrowRequest->approved_at = $approvedAt;
 
@@ -187,7 +191,7 @@ public function index(Request $request)
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($borrowRequest->status !== 'approved') {
+            if (!in_array($borrowRequest->status, ['borrowed', 'approved'], true)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Chi co the tra tai lieu dang duoc muon.',

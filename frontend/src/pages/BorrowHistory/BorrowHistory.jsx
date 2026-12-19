@@ -68,7 +68,7 @@ function BorrowHistory() {
     function getStatusName(status) {
         const statuses = {
             pending: 'Chờ duyệt',
-            approved: 'Đã duyệt',
+            approved: 'Đang mượn',
             rejected: 'Đã từ chối',
             borrowed: 'Đang mượn',
             returned: 'Đã trả',
@@ -101,7 +101,6 @@ function BorrowHistory() {
                 >
                     <option value="">Tất cả trạng thái</option>
                     <option value="pending">Chờ duyệt</option>
-                    <option value="approved">Đã duyệt</option>
                     <option value="rejected">Đã từ chối</option>
                     <option value="borrowed">Đang mượn</option>
                     <option value="returned">Đã trả</option>

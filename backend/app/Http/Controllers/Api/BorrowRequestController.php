@@ -75,7 +75,7 @@ class BorrowRequestController extends Controller
             // Kiem tra yeu cau muon trung lap
             $existingRequest = BorrowRequest::where('document_id', $document->id)
                 ->where('user_id', $user->id)
-                ->whereIn('status', ['pending', 'approved'])
+                ->whereIn('status', ['pending', 'borrowed', 'approved'])
                 ->exists();
 
             if ($existingRequest) {
@@ -97,7 +97,7 @@ class BorrowRequestController extends Controller
 
                 $approvedAt = now();
 
-                $borrowData['status'] = 'approved';
+                $borrowData['status'] = 'borrowed';
                 $borrowData['approved_at'] = $approvedAt;
 
                 if ($document->loan_duration_days) {
@@ -172,9 +172,13 @@ public function index(Request $request)
     $query = BorrowRequest::with('document')
         ->where('user_id', $request->user()->id);
 
-    // Lọc theo trạng thái nếu người dùng có chọn
+    // Include legacy approved requests in the active-loan filter.
     if ($request->filled('status')) {
-        $query->where('status', $request->status);
+        if ($request->status === 'borrowed') {
+            $query->whereIn('status', ['borrowed', 'approved']);
+        } else {
+            $query->where('status', $request->status);
+        }
     }
 
     $borrowRequests = $query
